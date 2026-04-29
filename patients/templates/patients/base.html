@@ -8,7 +8,14 @@
     <link rel="stylesheet" href="{% static 'patients/css/style.css'%}" />
   </head>
   <body>
-    <h1>This is base block</h1>
-    {% block content %} {% endblock %}
+    <div class="container">
+      <ul>
+        <li><a href="{% url 'home'%}">Home</a></li>
+        <li><a href="{% url 'about'%}">About</a></li>
+        <li><a href="#">Register</a></li>
+      </ul>
+      <h1>This is base block</h1>
+      {% block content %} {% endblock %}
+    </div>
   </body>
 </html>

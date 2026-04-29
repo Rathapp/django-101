@@ -4,11 +4,36 @@
   box-sizing: border-box;
 }
 body {
-  background-color: red;
+  background-color: whitesmoke;
 }
 img {
   width: 150px;
 }
 .bo {
   background-color: blue;
+}
+.container {
+  background-color: white;
+  width: 85%;
+  height: 100vh;
+  margin: auto;
+}
+
+ul {
+  width: 100%;
+  background-color: bisque;
+  color: black;
+  display: flex;
+}
+ul li {
+  list-style: none;
+  padding: 15px 20px;
+}
+ul li:hover {
+  background-color: azure;
+  cursor: pointer;
+}
+ul li a {
+  text-decoration: none;
+  color: black;
 }
