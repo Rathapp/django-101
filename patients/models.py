@@ -26,6 +26,7 @@ class doctor(models.Model):
     last_name =models.CharField(max_length=100,null=False,blank=False)
     sex =models.CharField(max_length=6,null=False,blank=False,choices={"female":"Female","male":"Male"})
     dob = models.DateField(null=False,blank=False)
+    pictureprofile = models.ImageField(upload_to='media/',default='media/profile.png')
     is_active = models.BooleanField(default=True)
     created = models.DateTimeField(auto_now_add=True)
     updated = models.DateTimeField(auto_now=True)
