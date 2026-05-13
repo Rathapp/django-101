@@ -27,7 +27,7 @@ ul {
 }
 ul li {
   list-style: none;
-  padding: 15px 20px;
+  /* padding: 15px 20px; */
 }
 ul li:hover {
   background-color: azure;
@@ -36,4 +36,17 @@ ul li:hover {
 ul li a {
   text-decoration: none;
   color: black;
+  padding: 20px 20px;
+}
+
+table {
+  width: 80%;
+  margin: auto;
+  border: 1px solid black;
+  border-spacing: 0px;
+}
+table tr td,
+th {
+  border: 1px solid black;
+  padding: 5px 15px;
 }
