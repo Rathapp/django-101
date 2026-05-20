@@ -1,5 +1,7 @@
 from django.shortcuts import render
 from django.http import HttpResponse
+from django.db.models import Q
+from .models import patients
 
 # Create your views here.
 def home(request):
@@ -9,19 +11,6 @@ def about(request):
     return render(request,'patients/about.html')
 
 def register(request):
-     persons = [{
-                "name":"Ratha",
-                "Sex":"Male",
-                "age": 35
-               },
-               {
-                "name":"Kanha",
-                "Sex":"Female",
-                "age": 23
-               },
-               {
-                "name":"Bopha",
-                "Sex":"Female",
-                "age": 28
-               }]
-     return render(request,'patients/register.html',{"persons":persons})
+     patient = patients.objects.filter(age__gt=23)
+    
+     return render(request,'patients/register.html',{"patients":patient}) 
