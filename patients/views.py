@@ -23,7 +23,7 @@ def create_patient(request,id = None):
     form = None
 
     if request.method == 'POST':
-        form = patientForm(request.POST,instance=pat)
+        form = patientForm(request.POST,request.FILES,instance=pat)
         if form.is_valid():
             form.save()
             return redirect('register')

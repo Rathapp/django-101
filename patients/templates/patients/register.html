@@ -1,34 +1,47 @@
 {% extends "patients/base.html" %} {% block content %}
-<h1>This is Register Page</h1>
+<h1>Patient Pages</h1>
 
-<a href="{% url 'create_patient' %}">Register Patients</a>
-<table>
-  <tr>
-    <td>ID</td>
-    <td>Name</td>
-    <td>Sex</td>
-    <td>DOB</td>
-    <td>Phone</td>
-    <td>Status</td>
-    <td>Action</td>
-  </tr>
-  {% for p in patients%}
+<div class="container-md d-flex flex-column p-2 wi">
+  <div style="width: 150px">
+    <a href="{% url 'create_patient' %}" class="btn btn-primary"
+      >Register Patients</a
+    >
+  </div>
 
-  <tr>
-    <td>{{p.id}}</td>
-    <td>{{p.name}}</td>
-    <td>{{ p.sex}}</td>
-    <td>{{p.dob}}</td>
-    <td>{{p.phone}}</td>
-    <td>{{p.is_active}}</td>
-    <td>
-      <a href="{% url 'update_patient' p.id %}"> Edite</a>
-      <a href="{% url 'deletepatient' p.id %}"> Delete</a>
-    </td>
-  </tr>
+  <br />
+  <table>
+    <tr>
+      <td>ID</td>
+      <td>Name</td>
+      <td>Sex</td>
+      <td>DOB</td>
+      <td>Phone</td>
+      <td>profile</td>
+      <td>Status</td>
+      <td>Action</td>
+    </tr>
+    {% for p in patients%}
 
-  {% endfor %}
-</table>
-<br />
+    <tr>
+      <td>{{p.id}}</td>
+      <td>{{p.name}}</td>
+      <td>{{ p.sex}}</td>
+      <td>{{p.dob}}</td>
+      <td>{{p.phone}}</td>
+      <td><img src="{{p.profile.url}}" alt="" srcset="" width="100" /></td>
+      <td>{{p.is_active}}</td>
+      <td>
+        <a href="{% url 'update_patient' p.id %}" class="btn btn-primary">
+          Edite</a
+        >
+        <a href="{% url 'deletepatient' p.id %}" class="btn btn-danger">
+          Delete</a
+        >
+      </td>
+    </tr>
+
+    {% endfor %}
+  </table>
+</div>
 
 {% endblock %}
