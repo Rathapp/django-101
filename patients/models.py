@@ -3,9 +3,9 @@ from django.db import models
 # Create your models here.
 class patients(models.Model):
     
-    name = models.CharField(max_length=100,null=True,blank=True,help_text="name")
+    name = models.CharField(max_length=100,null=True,blank=True)
     age = models.IntegerField(null=False,blank=False)
-    sex = models.CharField(max_length=10,null=False,blank=False,choices={'Female':'Female','Male':'Male'})
+    sex = models.CharField(max_length=10,null=False,blank=False,choices=(('Female','Female'),('Male','Male')))
     phone =models.CharField(max_length=10,null=True,blank=True)
     place_of_birth= models.CharField(max_length=100,null=True,blank=True)
     dob = models.DateField(null=True,blank=True)
