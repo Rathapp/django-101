@@ -20,13 +20,20 @@
   </head>
   <body>
     <div class="container">
-      <ul>
-        <li><a href="{% url 'home'%}">Home</a></li>
-        <li><a href="{% url 'about'%}">About</a></li>
-        <li><a href="{% url 'register' %}">Register</a></li>
-      </ul>
-
-      {% block content %} {% endblock %}
+      <div class="nav">
+        <ul>
+          <li><a href="{% url 'home'%}">Home</a></li>
+          <li><a href="{% url 'about'%}">About</a></li>
+          <li><a href="{% url 'register' %}">Register</a></li>
+        </ul>
+        <div>
+          <a href="{% url 'logout' %}" class="btn btn-danger">Log out</a>
+          <span>{{request.user.username}}</span>
+        </div>
+      </div>
+      <br />
+      {% include "patients/message.html" %} {% block content %} {% endblock %}
     </div>
   </body>
 </html>
+ie
